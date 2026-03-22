@@ -1,0 +1,18 @@
+.body
+{
+        background-color:rgb(185, 235, 129);
+        background-repeat: no-repeat;
+        background-size: ;
+        overflow-y: scroll ;
+       font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        font-weight:bold;    
+        transition:ease-in-out;
+        box-sizing: content-box;
+        font-weight:bolder;
+        visibility:visible;
+        border-style:groove;
+        box-shadow: inset -2px -2px 5px grey;
+        display: none;
+        transition: 1s;
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+}

@@ -1,0 +1,81 @@
+body{
+    /* font-family:sans-serif; */
+    color:black;
+}
+.container{
+    width:auto;
+    height:fit-content;
+    /* margin:100px auto; */
+   display:grid;
+   place-content: center;
+    border-radius:15px;
+    padding:20px;
+    background-color:rgba(180, 190, 89, 0.692);
+}
+.container1::after,.container1::before{
+    --angle:0deg;
+    content:'';
+    position: absolute;
+    height:100%;
+    width:100%;
+    background-image: conic-gradient(from --var(--angle),transparent 50%,blue);
+    top:50%;
+    left:50%;
+    translate:-50% -50%;
+    z-index: -1;
+    padding:3px;
+    animation:3s spin linear infinite;
+}
+.container::before{
+    filter:blur(1.5rem);
+    opacity:0.5;
+}
+.user_container{
+    display:flex;
+    flex-direction:column;
+}
+.pwd_container{
+    display:flex;
+    flex-direction:column;
+}
+.input_box{
+    width:auto;
+    padding:15px;
+    border:0.5px solid black;
+    border-radius:8px;
+}
+.input_box:focus{
+    border:1.5px solid rgb(238,12,87);
+   
+}
+.login_btn{
+    cursor:pointer;
+    width:100px;
+    padding:12px;
+    background-color:azure;
+    border:none;
+    border-radius:7px;
+}
+.login_btn:hover{
+    background-color:rgb(216,195,167);
+    border-color:bisque;
+    font-weight:bold;
+}
+h1{
+    text-align:center;
+}
+input[type="radio" i]
+{
+    padding:1.5em;
+    margin-left:4rem;
+    
+}
+input,label
+{
+    font-size: inherit;
+    font-family: inherit;
+}
+@keyframes spin{
+    from{--angle:0deg;}
+    to{--angle:360deg;}
+}

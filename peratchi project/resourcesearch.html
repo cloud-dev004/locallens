@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOCALLENS-Resources</title>
+    <link rel="stylesheet" href="./title/mainhead.css">
+    <style>
+        :root{
+        --madder:#A31621;
+        --snow:#faeaee;
+        --desertsand:#F87060;
+        --darkblue:#102542;
+    }
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            
+        }
+        .html{
+            scroll-behavior: smooth;
+        }
+        
+        ::selection{
+            background-color: #4285f4;
+        }
+        .wrapper{
+            width:60%;
+            /* margin:85px auto 0px; */
+            flex:1.8 1 0;
+            margin-left:20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            
+        }
+        .select_btn,li{
+            display:flex;
+            align-items:center;
+            cursor:pointer;
+        }
+        .select_btn{
+            height:65px;
+            padding:0 20px;
+            font-size:22px;
+            background-color:#fff;
+            border:1px groove white;
+            border-radius:7px;
+            justify-content:space-between;
+            box-shadow:inset -2px -2px 8px rgb(214, 214, 226),
+            inset 2px 2px 8px  rgb(214, 214, 226);
+        }
+        .select_btn i{
+            transform:rotate(-180deg);
+        }
+        .content{
+            display:none;
+            padding:20px;
+            margin-top:15px;
+            background-color:#f5c8c8;
+            border-radius:7px;
+            box-shadow:0 10px 5px rgba();
+
+        }
+        .wrapper.active.content{
+            display:block;
+
+        }
+        .content.search{
+            position:relative;
+        }
+        .search i{
+            top:50%;
+            left:15px;
+            color:#999;
+            font-size:20px;
+            pointer-events:none;
+            transform:translatey(50%);
+            position:absolute;
+        }
+        .search input{
+            height:50px;
+            width:100%;
+            outline:none;
+            font-size:17px;
+            border-radius:5px;
+            padding:0 20px 0 43px;
+            border:1px solid black;
+        }
+        .search input:focus{
+            padding-left:42px;
+            border:2px solid #42854f;
+        }
+        .search input:placeholder
+        {
+            color:#bfbfbf;
+        }
+        .option{
+            margin-top:10px;
+            max-height:250px;
+            overflow-y:auto;
+            padding-right:7px;
+        }
+        .option li{
+            height:50px;
+            padding:0 13px;
+            font-size:#f2f2f2;
+
+        }
+        .option li:hover,li.selected{
+            border-radius:5px;
+            background-color:#f2f2f2;
+        }
+
+
+        .filterbox{
+            margin-top: 30px;
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+         
+            /* flex-grow:1; */
+            position:sticky;
+            top:90px;
+            /* z-index: 1; */
+            background-color: #fff;
+            /* opacity: 1; */
+            
+        }
+        .pincode{
+                display:flex;
+                flex-grow:1;
+                justify-content: center;
+                align-items: center;
+         }
+         .pincode>input{
+            padding:20px;
+            outline: none;
+            box-shadow: inset -2px -2px 2px grey,
+                  inset 2px 2px 2px grey;
+
+         }
+         .pincode>input::placeholder{
+            font-size:1.1em;
+            font-weight: bold;
+            color:darkblue;
+         }
+         .pincode>label{
+            font-size:1.2em;
+            margin-right:8px;
+
+         }
+         .searchbtn{
+            flex:2 1 0;
+           display: grid;
+           place-content: center;
+          
+            
+         }
+         .searchbtn>button{
+            padding:12px;
+            background-color: var(--desertsand);
+            color:var(--snow);
+            width:190px;
+            font-size:1.2em;
+            font-weight:bold;
+            outline:none;
+            border:none;
+           transition:0.8s;
+         }
+         .searchbtn>button:hover{
+            background-color:var(--snow);
+            color:var(--desertsand);
+            border:1px solid var(--darkblue);
+            transform:scale(1.1);
+         }
+         #shownwrapper{
+            margin:5px;
+            /* height:100vh; */
+            margin-top:20px;
+            /* border:2px solid red; */
+            padding:10px;
+            display: grid;
+            grid-template-columns:repeat(auto-fill,minmax(250px,250px));
+            align-items: center;
+            justify-content: center;
+            gap:5%;
+            margin:10px 10px 90px 10px;
+            overflow-y:scroll;
+            
+           
+            /* animation:appear linear;
+            -webkit-animation-timeline: view();
+            -webkit-animation-range:entry 0% cover 40%; */
+            
+         }
+         #shownwrapper::-webkit-scrollbar{
+            display: none;
+         }
+         
+         .shops{
+            flex: 1 1 0;
+            display: flex;
+            flex-direction: column;
+            flex-wrap: wrap;
+            height:250px;
+            border:1.2px solid var(--darkblue);
+            padding:20px 0px 20px 0px;
+            background-color: var(--desertsand);
+            color:var(--darkblue);
+            
+         }
+         .shops>img{
+            flex:1.8;
+            /* border:1px solid red; */
+            width:70%;
+            align-self: center;
+         }
+         .shops>h3{
+            flex:1;
+            padding-top:15px;
+            text-align:center;
+         }
+         .shops>p{
+            flex:1.4;
+            text-align:center;
+         }
+         .shops>button{
+            flex:0.7;
+            width:50%;
+            align-self: center;
+            font-size: 1em;
+            font-weight: bolder;
+            border:none;
+            background-color:var(--madder);
+            color: var(--snow);
+            transition:0.2s;
+        }
+        
+        .shops>button:hover{
+            
+            letter-spacing: 1.5px;
+        }
+        @keyframes appear{
+            from{
+                opacity:0;
+                clip-path:inset(100% 100% 0 0);
+            }
+            to{
+                opacity:1;
+                clip-path:inset(0 0 0 0);
+            }
+        }
+    </style>
+</head>
+<body >
+    <nav class="head">
+        <h1>LocalLens</h1>
+        <ul class="navigationbar">
+                <li><a href="./firstpage.php" class="firstlink">HOME</a></li>
+                <li><a href="">ABOUT US</a></li>
+                <li><a href="">CONTACT US</a></li>
+                <li><a href="./login.php" class="lastlink" style="font-size:inherit;">LOGIN</a></li>
+        </ul>
+    </nav>
+    <!-- <nav class="head">
+        <h1>LocalLens</h1>
+        <ul class="navigationbar">
+                <li><a href="../firstpage.php">HOME</a></li>
+                <li><a href="">ABOUT US</a></li>
+                <li><a href="">CONTACT US</a></li>
+                <li><a href="../login.php">LOGIN</a></li>
+        </ul>
+    </nav> -->
+<div class="filterbox" >
+  
+    <div class="wrapper">
+        <div class="select_btn" >
+            <span id="searchbycity">Search By City</span>
+            <i class="uil uil-search"></i>
+        </div>
+        <div class="content" style="display:none;">
+            <div class="search">
+                <i class="uil uil-search"></i>
+                <input spellcheck="false" type="text" placeholder="search"/>
+            </div>
+            <ul class="option"></ul>
+        </div>
+    </div> 
+
+    
+
+    <div class="pincode">
+        <label>Search by pincode:</label>
+        <input type="text" id="pin" placeholder="Enter your pincode"/>
+
+    </div>
+    <div class="searchbtn">
+        <button onclick="filter()">SEARCH</button>
+    </div>
+</div>   
+
+
+<main id="shownwrapper">
+        <!-- <div class="shops">
+            <img src="" alt="image here">
+            <h3>Shop name</h3>
+            <p>categories</p>
+            <button><label>visit</label></button>
+        </div>
+
+        <div class="shops">
+            <img src="" alt="image here">
+            <h3>Shop name</h3>
+            <p>categories</p>
+            <button><label>visit</label></button>
+        </div>
+
+
+
+        <div class="shops">
+            <img src="" alt="image here">
+            <h3>Shop name</h3>
+            <p>categories</p>
+            <button><label>visit</label></button>
+        </div>
+
+
+        <div class="shops">
+            <img src="" alt="image here">
+            <h3>Shop name</h3>
+            <p>categories</p>
+            <button><label>visit</label></button>
+        </div>
+
+
+
+        <div class="shops">
+            <img src="" alt="image here">
+            <h3>Shop name</h3>
+            <p>categories</p>
+            <button><label>visit</label></button>
+        </div>
+
+
+
+
+        <div class="shops">
+            <img src="" alt="image here">
+            <h3>Shop name</h3>
+            <p>categories</p>
+            <button><label>visit</label></button>
+        </div>
+
+
+
+        <div class="shops">
+            <img src="" alt="image here">
+            <h3>Shop name</h3>
+            <p>categories</p>
+            <button><label>visit</label></button>
+        </div>
+
+
+
+
+        <div class="shops">
+            <img src="" alt="image here">
+            <h3>Shop name</h3>
+            <p>categories</p>
+            <button><label>visit</label></button>
+        </div>
+
+
+
+        <div class="shops">
+            <img src="" alt="image here">
+            <h3>Shop name</h3>
+            <p>categories</p>
+            <button><label>visit</label></button>
+        </div> -->
+</main>
+    <br><br><br>
+
+        
+
+    <script>
+
+
+       
+       
+        const wrapper=document.querySelector('.wrapper');
+        select_btn=wrapper.querySelector(".select_btn"),
+        searchInp=wrapper.querySelector('input'),
+        option=wrapper.querySelector('.option'),
+        findbtn=document.querySelector(".findbtn");
+        let countries=["Ariyalur","Chengalpattu","Chennai","Coimbatore","Cuddalore","Dharmapuri","Dindigul","Erode","Kallakurichi","Kanchipuram","Kannyakumari","Karur","Krishnagiri","Madurai","Mayiladuthurai","Nagapattinam","Namakkal","Nilgiris","Perambalur","Pudukkottai","Ramanathapuram","Ranipet","Salem","Sivaganga","Tenakasi","Thanjavur","Theni","Thoothukudi","Tiruchirappalli","Tirunelveli","Tirupathur","Tiruppur","Tiruvallur","Tiruvanamalai","Tiruvarur","VEllore","Viluppuram","Virudhunagar"];
+        function addCountry(selectCountry){
+            option.innerHTML="";
+            countries.forEach(country=>{let isSelected=country==selectCountry?"selected":"";
+                let li=`<li onclick="updateName(this)" class="${isSelected}">${country}</li>`;
+                option.insertAdjacentHTML("beforeend",li);
+        });
+        }
+        
+        function updateName(selectedli){
+            searchInp.value="";
+            addCountry(selectedli.innerText);
+            wrapper.querySelector('.content').style.display="none";
+            select_btn.firstElementChild.innerText=selectedli.innerText;
+            const value=selectedli.innerText;
+            // console.log(value);
+            setCookie("city",value,7);
+        }
+        function setCookie(name,value,days)
+        {
+            var expires="";
+            if (days) {
+                var date=new Date();
+                date.setTime(date.getTime() + (days * 24 * 60 * 1000));
+                expires=";expires=" + date.toUTCstring;
+          }
+          document.cookie=name + "=" + (value || "") + expires + ";path=/";
+        }
+        
+        searchInp.addEventListener("keyup",()=>{
+            let arr=[];
+            let searchword=searchInp.value.toLowerCase();
+            arr=countries.filter(data=>{return data.toLowerCase().startsWith(searchword);}).map(data=>{let isSelected=data==select_btn.firstElementChild.innerText?"selected":"";
+                                                                                                    return`<li onclick="updateName(this)" class="${isSelected}">${data}</li>`}).join("");
+            console.log(arr);
+            option.innerHTML=arr?arr:`<p>oops!!!</p>`;                                                                                            
+        });
+        // const findbtnvalue=findbtn.value;
+        // findbtn.addEventListener("click",()=>{setCookie("jobcategory",findbtnvalue,7); window.location.href="searching.php";});
+        select_btn.addEventListener("click",()=>{wrapper.querySelector('.content').style.display==="none"? wrapper.querySelector('.content').style.display="block":wrapper.querySelector('.content').style.display="none";addCountry();});
+
+
+
+
+
+
+
+
+        //resources section 
+        var searchbycity='NOT';
+        var pincode='NOT';
+        var limit=10;
+        getshops();
+        function getshops()
+        {
+            console.log(searchbycity,pincode);
+            var sh={
+                limit:limit,
+                searchby:searchbycity,
+                pin:pincode
+            }
+            console.log(sh);
+            fetch('./apis/getshops.php',{
+                    method:'POST',
+                    headers:{'Content-Type':'application/json'},
+                    body:JSON.stringify(sh)
+             }).then(response=>response.json()).then(data=>{
+                const mainContainer=document.getElementById('shownwrapper');
+                mainContainer.innerHTML='';
+                console.log(data);
+                if(data.length==1 && data[0].message=='yes')
+                {
+                    mainContainer.innerHTML="OOPS! NO shops Found";
+                    console.log("inside message");
+                    mainContainer.style.display='block';
+                    mainContainer.style.textAlign='Center';
+                    mainContainer.style.fontSize='5rem';
+                    mainContainer.style.width='100%';
+                }
+                else
+                {
+                    mainContainer.style.display='grid';
+                    mainContainer.style.textAlign='none';
+                    mainContainer.style.fontSize='inherit';
+                    mainContainer.style.width='';
+                    for(let i=0;i<data.length;i++)
+                    {
+                    const shop=data[i];
+
+                    //create the div element
+                    const shopDiv=document.createElement('div');
+                    shopDiv.classList.add('shops');
+
+
+                    //create the image element
+                    const shopImg=document.createElement('img');
+                    shopImg.src=shop.shop_image;
+                    shopImg.alt=shop.shop_name;
+
+
+
+                    //create h3 elemtnt fot heshop name
+                    const shopName=document.createElement('h3');
+                    shopName.textContent=shop.shop_name;
+
+
+                    //create the p elemtnt fot the shop category
+
+                    const shopCategory=document.createElement('p');
+                    shopCategory.textContent=shop.shop_category;
+
+                    //create the button
+
+                    const shopBtn=document.createElement('button');
+                    shopBtn.classList.add('visitbtn');
+                    shopBtn.textContent='Visit';
+                    shopBtn.value=shop.shop_id;
+                    shopBtn.addEventListener("click",()=>{window.location.href='dummy.html';});
+                    
+                    //Append the element to the shop div
+                    shopDiv.appendChild(shopImg);
+                    shopDiv.appendChild(shopName);
+                    shopDiv.appendChild(shopCategory);
+                    shopDiv.appendChild(shopBtn);
+
+                    mainContainer.appendChild(shopDiv);
+                }
+                }
+             
+             });
+        }
+
+
+        //Filter
+        function filter()
+        {
+
+            searchbycity=document.getElementById('searchbycity').innerText;
+            if(searchbycity=='Search By City')
+            {
+                searchbycity='NOT';
+            }
+           
+            
+            pincode=(document.getElementById('pin').value);
+            if(pincode=='')
+            {
+                pincode='NOT';
+            }
+            console.log(pincode);
+            getshops();
+
+        }
+
+
+
+
+        document.addEventListener('DOMContentLoaded',()=>{fetchAndInclude('headwrapper','./title/mainhead.html')})
+
+        //header include function
+        async function fetchAndInclude(targetId,url){
+            try{
+                const response=await fetch(url);
+                if(!response.ok)
+                {
+                    throw new Error('http error!');
+                }
+                const html=await response.text();
+                console.log(html);
+                document.getElementById(targetId).innerHTML=html;
+            }
+            catch(error)
+            {
+                console.log('Error fetchin or include header:',error);
+            }
+        }
+
+
+        
+        document.addEventListener('DOMContentLoaded',()=>{changelinks()});
+
+
+
+        function changelinks()
+        {
+            console.log("changelinks");
+                fetch('./apis/checkiflogin.php').then(response=>response.json()).then(data=>{
+
+                    console.log(data);
+                    if(data.login==true && data.custid==true)
+                    {
+                        const link=document.querySelector('.lastlink');
+                        link.href='./userprofile/UserProfile.html';
+                        link.innerText='PROFILE';
+                    }
+                    else if(data.login==true && data.serproid==true)
+                    {
+                        const link=document.querySelector('.lastlink');
+                        link.href='./serprofile/serProfile.html';
+                        link.innerText='SERVICE PROVIDER PROFILE';
+                    }
+
+
+
+                    });
+        }
+
+
+    </script>
+</body>
+</html>
